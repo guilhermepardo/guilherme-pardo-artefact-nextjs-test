@@ -8,7 +8,7 @@ export default function RootLayout({
 }>) {
   return (
  <html lang="en">
-      <body>
+      <body style={{ background: "#fff" }} className="text-white">
         <TRPCReactProvider>{children}</TRPCReactProvider>
       </body>
     </html>
