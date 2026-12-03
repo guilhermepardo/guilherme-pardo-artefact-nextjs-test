@@ -47,10 +47,6 @@ export function Tarefas() {
 
     const tarefas = tarefasQuery.data?.pages.flatMap((pagina) => pagina.tarefas) ?? [];
 
-    if (tarefas.length === 0) {
-        return <div style={darkText}>Crie uma tarefa</div>;
-    }
-
     const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
         console.log('handleScroll', e);
 
@@ -89,7 +85,7 @@ export function Tarefas() {
     const btnStyle = { height: 'auto', width: 'auto', padding: '1rem', cursor: 'pointer' };
 
     return (
-        <div style={{ height: '100vh', overflowY: 'auto' }} onScroll={handleScroll}>
+        <div style={{ height: '100vh', overflowY: 'auto' }} onScroll={handleScroll}>          
 
             {(
                 infoMessage.trim().length > 0 || tarefasQuery.isFetchingNextPage || tarefasQuery.isFetchNextPageError) && (
@@ -100,9 +96,14 @@ export function Tarefas() {
                 Criar Tarefa
             </button>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'auto', borderBottom: '1px solid #000', padding: '1rem 0' }}>
+            {
+                tarefas.length === 0 && <div style={darkText}>Crie uma tarefa</div>
+            }
+
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'auto', padding: '1rem 0' }}>
                 {tarefas.map((tarefa) => (
-                    <div key={tarefa.id} style={{ color: '#000', display: 'flex', gap: '1rem', borderBottom: '1px solid #000', padding: '1rem', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div key={tarefa.id} style={{ color: '#000', display: 'flex', gap: '1rem', border: '1px solid #000', padding: '1rem', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div>{tarefa.titulo}</div>
                         <div>{tarefa.descricao}</div>
                         <div style={{ display: 'flex', gap: '1rem' }}>

@@ -27,12 +27,15 @@ storage.nextId ??= 1;
 //   });
 // }
 
+const titulo = z.string().trim().min(1, "O título é obrigatório");
+const descricao = z.string().trim().optional();
+
 export const appRouter = createTRPCRouter({
 
   criarTarefa: baseProcedure.input(
     z.object({
-      titulo: z.string(),
-      descricao: z.string().optional(),
+      titulo: titulo,
+      descricao: descricao,
     }),
   ).mutation((opts) => {
       const tarefa: Tarefa = {
@@ -69,7 +72,7 @@ export const appRouter = createTRPCRouter({
 
   atualizarTarefaPorId: baseProcedure
     .input(
-      z.object({ id: z.number(), titulo: z.string().optional(), descricao: z.string().optional() })
+      z.object({ id: z.number(), titulo: titulo, descricao: descricao })
     ).mutation((opts) => {
       const { input } = opts;
 
